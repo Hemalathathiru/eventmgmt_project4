@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Dashboard</title>
+<link rel="stylesheet" href="./css/style.css">
+</head>
+
+<body>
+
+<!-- Loader -->
+<div id="loader">
+  <div class="spinner"></div>
+</div>
+
+<nav>🎉 Event Dashboard</nav>
+
+<div class="container">
+
+<!-- Form -->
+<div class="card">
+<h3>Register Event</h3>
+<form id="myForm">
+<input type="text" id="name" placeholder="Name">
+<input type="email" id="email" placeholder="Email">
+<button type="submit">Submit</button>
+</form>
+<p id="formMsg"></p>
+</div>
+
+<!-- API -->
+<div class="card">
+<h3>Participants (API)</h3>
+<button onclick="fetchData()">Load Users</button>
+<ul id="dataList"></ul>
+</div>
+
+<!-- Search + Click Events -->
+<div class="card">
+<h3>Search Events</h3>
+<input type="text" id="search" placeholder="Search events...">
+<ul id="list">
+<li onclick="openEvent('Music Fest','June 10','Chennai','Live music & fun')">Music Fest</li>
+<li onclick="openEvent('Tech Talk','July 5','Bangalore','Latest tech trends')">Tech Talk</li>
+<li onclick="openEvent('Startup Meetup','Aug 12','Hyderabad','Networking event')">Startup Meetup</li>
+<li onclick="openEvent('College Cultural','Sept 1','Chennai','Dance & competitions')">College Cultural</li>
+</ul>
+</div>
+
+<!-- File -->
+<div class="card">
+<h3>Upload Poster</h3>
+<input type="file" id="fileInput">
+<p id="fileMsg"></p>
+</div>
+
+<!-- Notification -->
+<div class="card">
+<h3>Live Notification</h3>
+<p id="notify">Waiting...</p>
+</div>
+
+</div>
+
+<!-- Modal -->
+<div class="modal" id="modal">
+  <div class="modal-box">
+    <h2 id="eventTitle"></h2>
+    <p id="eventDate"></p>
+    <p id="eventLocation"></p>
+    <p id="eventDesc"></p>
+
+    <button>Register Now</button>
+    <br><br>
+    <button id="closeModal">Close</button>
+  </div>
+</div>
+
+<script src="./js/main.js"></script>
+</body>
+</html>
